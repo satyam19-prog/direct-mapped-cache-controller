@@ -87,6 +87,7 @@ module cache_controller #(    // parameters are kept generic for reuse
         mem_we           = 1'b0;
         mem_addr         = 32'b0;
         mem_wdata        = 128'b0;
+        cpu_rdata        = 32'b0;
         cpu_ready        = 1'b0;
         wdata_word       = 32'b0;
         wdata_block      = 128'b0;

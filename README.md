@@ -35,6 +35,12 @@ Performance metrics recorded by `tb/tb_cache_perf.v` in [results/amat_summary.cs
 | `Conflict_Stride4K` | 256 | 0 | 256 | 0.00 | 100.00 | 9.98 | 10.98 | 3066 |
 | `Random_8KB` | 256 | 43 | 213 | 16.80 | 83.20 | 7.48 | 7.22 | 2105 |
 
+### Directed Verification Waveform (`sim/cache_waves.vcd`)
+
+Full-run capture of `tb/tb_cache_directed.v` (`T1`–`T11`) illustrating reset, compulsory miss/refill, single-cycle read/write hits, dirty write-back evictions (`mem_we = 1` followed by `mem_we = 0`), clean miss skip, and write-allocate updates:
+
+![Directed Verification Waveform](docs/diagrams/waveform.jpg)
+
 ---
 
 ## Team Roster & Module Ownership

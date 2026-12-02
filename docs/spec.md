@@ -190,16 +190,16 @@ module cache_top #(
 ) (
     input  wire        clk,
     input  wire        rst,
-    input  wire        cpu_req,
-    input  wire        cpu_we,
-    input  wire [31:0] cpu_addr,
-    input  wire [31:0] cpu_wdata,
-    output wire [31:0] cpu_rdata,
-    output wire        cpu_ready,
-    output wire [31:0] hit_count,
-    output wire [31:0] miss_count
+    input  wire        req,
+    input  wire        we,
+    input  wire [31:0] addr,
+    input  wire [31:0] wdata,
+    output wire [31:0] rdata,
+    output wire        ready
 );
 ```
+
+*(Note: `hit_count` and `miss_count` are maintained on `cache_controller` (`u_controller`) and observed directly by the testbenches via hierarchical references.)*
 
 ---
 
