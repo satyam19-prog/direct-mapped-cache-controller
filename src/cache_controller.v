@@ -189,7 +189,8 @@ module cache_controller #(    // parameters are kept generic for reuse
             // Counters – careful to not double‑count after refill
             if (state_reg == STATE_COMPARE_TAG && state_next == STATE_IDLE) begin
                 // transaction finished – either hit or write‑back completed
-                if (hit) begin
+                // Refill retry after a miss is not a hit (spec note 4.1)
+                if (hit && !refill_flag) begin
                     hit_count <= hit_count + 1'b1;
                 end else begin
                     // miss was already counted when we entered miss path
